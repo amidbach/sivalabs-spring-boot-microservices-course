@@ -2,6 +2,7 @@ package com.sivalabs.catalog_service.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.AccessLevel;
 import lombok.extern.slf4j.Slf4j;
@@ -38,6 +39,15 @@ class ProductRepositoryTest {
 				(expectedProducts != productsFound ? "BUT" : "AND"),
 				productsFound);
 		assertThat(products).hasSize(expectedProducts);
+	}
+
+	@Test
+	void shouldGetProductByCode() {
+		ProductEntity product = productRepository.findByCode("P100").orElseThrow();
+		assertThat(product.getCode()).isEqualTo("P100");
+		assertThat(product.getName()).isEqualTo("The Hunger Games");
+		assertThat(product.getDescription()).isEqualTo("Winning will make you famous. Losing means certain death...");
+		assertThat(product.getPrice()).isEqualTo(new BigDecimal("34.0"));
 	}
 
 }
