@@ -32,6 +32,7 @@
 		<spotless-maven-plugin.version>3.0.0</spotless-maven-plugin.version>
 		<lombok.version>1.18.46</lombok.version>
 		<rest-assured.version>6.0.0</rest-assured.version>
+		<dockerImageName>amidbach/bookstore-${project.artifactId}</dockerImageName>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -143,6 +144,12 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<image>
+						<name>${dockerImageName}</name>
+						<!--builder>dashaun/builder:tiny</builder-->  <!-- Not Needed for Win/Linux -->
+					</image>
+				</configuration>
 				<executions>
 					<execution>
 						<goals>
