@@ -4,12 +4,13 @@ services:
     image: amidbach/bookstore-catalog-service
     container_name: catalog-service
     volumes:
-      - C:/javadev/ProdSoft/SivaLabs/Bachir/sivalabs-spring-boot-microservices-course/logs:/tmp/logs
+      - ./logs:/tmp/logs
     environment:
       - SPRING_PROFILES_ACTIVE=docker
       - DB_URL=jdbc:postgresql://catalog-db:5432/postgres
       - DB_USERNAME=postgres
       - DB_PASSWORD=postgres
+      - LOG_DIR=/tmp/logs
     ports:
       - "8081:8081"
     restart: unless-stopped
