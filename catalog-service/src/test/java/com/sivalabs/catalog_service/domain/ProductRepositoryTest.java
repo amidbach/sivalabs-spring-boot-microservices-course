@@ -50,4 +50,9 @@ class ProductRepositoryTest {
 		assertThat(product.getPrice()).isEqualTo(new BigDecimal("34.0"));
 	}
 
+	@Test
+	void shouldReturnEmptyWhenProductCodeNotExists() {
+		assertThat(productRepository.findByCode("invalid_product_code")).isEmpty();
+	}
+
 }
