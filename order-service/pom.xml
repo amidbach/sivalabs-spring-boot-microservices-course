@@ -33,6 +33,7 @@
 		<spotless-maven-plugin.version>3.0.0</spotless-maven-plugin.version>
 		<lombok.version>1.18.46</lombok.version>
 		<rest-assured.version>6.0.0</rest-assured.version>
+		<instancio.version>5.5.1</instancio.version>
 		<dockerImageName>amidbach/bookstore-${project.artifactId}</dockerImageName>
 	</properties>
 	<dependencies>
@@ -149,6 +150,12 @@
 			<groupId>io.rest-assured</groupId>
 			<artifactId>rest-assured</artifactId>
 			<version>${rest-assured.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.instancio</groupId>
+			<artifactId>instancio-junit</artifactId>
+			<version>${instancio.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
