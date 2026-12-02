@@ -17,7 +17,7 @@ class OrderItemEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "order_item_id_generator")
-	@SequenceGenerator(name = "order_item_id_generator", sequenceName = "order_item_id_seq")
+	@SequenceGenerator(name = "order_item_id_generator", sequenceName = "order_item_id_seq", allocationSize = 10)
 	private Long id;
 
 	@Column(nullable = false)
