@@ -1,4 +1,5 @@
 name: 'spring-boot-microservices-course'
+
 services:
   catalog-db:
     image: postgres:18-alpine
@@ -39,7 +40,7 @@ services:
           memory: 500m
 
   bookstore-rabbitmq:
-    image: rabbitmq:4.0.4-alpine
+    image: rabbitmq:4.4.1-management
     container_name: bookstore-rabbitmq
     environment:
       - RABBITMQ_DEFAULT_USER=guest

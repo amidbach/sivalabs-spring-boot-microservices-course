@@ -23,6 +23,7 @@ tasks:
   build:
     cmds:
       - "{{.MVNW}} -pl catalog-service spring-boot:build-image -DskipTests"
+      - "{{.MVNW}} -pl order-service spring-boot:build-image -DskipTests"
 
   start_infra:
     cmds:
@@ -59,4 +60,7 @@ tasks:
     vars:
       DURATION: "{{default 5 .DURATION}}"
     cmds:
-      - "{{.SLEEP_CMD}} {{.DURATION}}"
+      - cmd: sleep {{.DURATION}}
+        platforms: [linux, darwin]
+      - cmd: powershell -Command "Start-Sleep -Seconds {{.DURATION}}"
+        platforms: [windows]
