@@ -31,7 +31,7 @@ public class ProductServiceClient {
 			// spotless:on
 			return Optional.ofNullable(product);
 		} catch (Exception e) {
-			log.error("Error fetching product for code: {}", code);
+			log.error("Error fetching product for code: [{}] --> {}", code, e.getMessage());
 			return Optional.empty();
 		}
 	}
