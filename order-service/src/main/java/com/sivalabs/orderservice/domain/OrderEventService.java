@@ -39,9 +39,7 @@ public class OrderEventService {
 	public void publishOrderEvents() {
 		Sort sort = Sort.by("createdAt").ascending();
 		List<OrderEventEntity> events = orderEventRepository.findAll(sort); // TODO (bachir): Consider pagination...
-		if (!(events.isEmpty())) {
-			log.info("Found {} Order Events to be published", events.size());
-		}
+		log.info("Found {} Order Events to be published", events.size());
 		for (OrderEventEntity event : events) {
 			this.publishEvent(event);
 			orderEventRepository.delete(event);

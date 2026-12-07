@@ -1,6 +1,7 @@
 package com.sivalabs.orderservice.jobs;
 
 import com.sivalabs.orderservice.domain.OrderEventService;
+import java.time.Instant;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -17,8 +18,7 @@ class OrderEventsPublishingJob {
 
 	@Scheduled(cron = "${orders.publish-order-events-job-cron}")
 	public void publishOrderEvents() {
-		// LockAssert.assertLocked();
-		// log.info("Publishing Order Events at {}", Instant.now());
+		log.info("Publishing Order Events at {}", Instant.now());
 		orderEventService.publishOrderEvents();
 	}
 

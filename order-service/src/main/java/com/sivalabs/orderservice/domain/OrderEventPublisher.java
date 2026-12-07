@@ -19,4 +19,8 @@ class OrderEventPublisher {
 		this.send(properties.newOrdersQueue(), event);
 	}
 
+	private void send(String routingKey, Object payload) {
+		rabbitTemplate.convertAndSend(properties.orderEventsExchange(), routingKey, payload);
+	}
+
 }
