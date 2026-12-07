@@ -1,6 +1,5 @@
 package com.sivalabs.orderservice.clients.catalog;
 
-import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
@@ -17,23 +16,22 @@ public class ProductServiceClient {
 		this.catalogServiceRestClient = catalogServiceRestClient;
 	}
 
-	@CircuitBreaker(name = "catalog-service")
 	@Retry(name = "catalog-service", fallbackMethod = "getProductByCodeFallback")
 	public Optional<Product> getProductByCode(String code) {
 		log.info("Fetching product for code: {}", code);
-		try {
-			// spotless:off
-			var product = catalogServiceRestClient
-					.get()
-					.uri("/api/products/{code}", code)
-					.retrieve()
-					.body(Product.class);
-			// spotless:on
-			return Optional.ofNullable(product);
-		} catch (Exception e) {
-			log.error("Error fetching product for code: [{}] --> {}", code, e.getMessage());
-			return Optional.empty();
-		}
+		// spotless:off
+		var product = catalogServiceRestClient
+				.get()
+				.uri("/api/products/{code}", code)
+				.retrieve()
+				.body(Product.class);
+		// spotless:on
+		return Optional.ofNullable(product);
+	}
+
+	Optional<Product> getProductByCodeFallback(String code, Throwable t) {
+		log.info("catalog-service get product by code fallback: code:{}, Error: {} ", code, t.getMessage());
+		return Optional.empty();
 	}
 
 }
