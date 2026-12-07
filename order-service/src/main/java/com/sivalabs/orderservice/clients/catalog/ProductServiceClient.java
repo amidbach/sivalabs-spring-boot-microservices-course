@@ -1,0 +1,34 @@
+package com.sivalabs.orderservice.clients.catalog;
+
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
+import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+@Slf4j
+public class ProductServiceClient {
+
+	private final RestClient restClient;
+
+	ProductServiceClient(RestClient restClient) {
+		this.restClient = restClient;
+	}
+
+	@CircuitBreaker(name = "catalog-service")
+	@Retry(name = "catalog-service", fallbackMethod = "getProductByCodeFallback")
+	public Optional<Product> getProductByCode(String code) {
+		log.info("Fetching product for code: {}", code);
+		// spotless:off
+		var product = restClient
+				.get()
+				.uri("/api/products/{code}", code)
+				.retrieve()
+				.body(Product.class);
+		// spotless:on
+		return Optional.ofNullable(product);
+	}
+
+}
