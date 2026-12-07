@@ -33,3 +33,4 @@ build/
 .vscode/
 /logs
 /deployment/docker-compose/logs
+/order-service/*.log
