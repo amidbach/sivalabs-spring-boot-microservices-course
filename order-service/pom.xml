@@ -34,6 +34,8 @@
 		<rest-assured.version>6.0.0</rest-assured.version>
 		<instancio.version>5.5.1</instancio.version>
 		<resilience4j.version>2.4.0</resilience4j.version>
+		<wiremock.version>3.13.2</wiremock.version>
+		<wiremock-testcontainers.version>1.0-alpha-15</wiremock-testcontainers.version>
 		<dockerImageName>amidbach/bookstore-${project.artifactId}</dockerImageName>
 	</properties>
 	<dependencies>
@@ -161,6 +163,18 @@
 			<groupId>org.instancio</groupId>
 			<artifactId>instancio-junit</artifactId>
 			<version>${instancio.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.wiremock</groupId>
+			<artifactId>wiremock-standalone</artifactId>
+			<version>${wiremock.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.wiremock.integrations.testcontainers</groupId>
+			<artifactId>wiremock-testcontainers-module</artifactId>
+			<version>${wiremock-testcontainers.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
