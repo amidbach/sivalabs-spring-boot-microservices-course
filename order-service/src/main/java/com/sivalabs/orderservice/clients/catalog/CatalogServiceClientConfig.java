@@ -9,7 +9,7 @@ import org.springframework.web.client.RestClient;
 class CatalogServiceClientConfig {
 
 	@Bean
-	RestClient restClient(ApplicationProperties properties) {
+	RestClient catalogServiceRestClient(ApplicationProperties properties) {
 		// spotless:off
 		return RestClient.builder()
 				.baseUrl(properties.catalogServiceUrl())

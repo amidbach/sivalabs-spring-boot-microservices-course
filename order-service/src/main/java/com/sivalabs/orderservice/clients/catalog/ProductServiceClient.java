@@ -11,10 +11,10 @@ import org.springframework.web.client.RestClient;
 @Slf4j
 public class ProductServiceClient {
 
-	private final RestClient restClient;
+	private final RestClient catalogServiceRestClient;
 
-	ProductServiceClient(RestClient restClient) {
-		this.restClient = restClient;
+	ProductServiceClient(RestClient catalogServiceRestClient) {
+		this.catalogServiceRestClient = catalogServiceRestClient;
 	}
 
 	@CircuitBreaker(name = "catalog-service")
@@ -23,7 +23,7 @@ public class ProductServiceClient {
 		log.info("Fetching product for code: {}", code);
 		try {
 			// spotless:off
-			var product = restClient
+			var product = catalogServiceRestClient
 					.get()
 					.uri("/api/products/{code}", code)
 					.retrieve()
