@@ -3,6 +3,8 @@ package com.sivalabs.orderservice.domain;
 import com.sivalabs.orderservice.domain.models.CreateOrderRequest;
 import com.sivalabs.orderservice.domain.models.CreateOrderResponse;
 import com.sivalabs.orderservice.domain.models.OrderCreatedEvent;
+import com.sivalabs.orderservice.domain.models.OrderStatus;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 @Slf4j
 public class OrderService {
+	private static final List<String> DELIVERY_ALLOWED_COUNTRIES = List.of("MOZAMBIQUE", "INDIA", "GERMANY", "UK");
 
 	private final OrderRepository orderRepository;
 	private final OrderValidator orderValidator;
@@ -31,6 +34,39 @@ public class OrderService {
 		OrderCreatedEvent orderCreatedEvent = OrderEventMapper.buildOrderCreatedEvent(savedOrder);
 		orderEventService.save(orderCreatedEvent);
 		return new CreateOrderResponse(savedOrder.getOrderNumber());
+	}
+
+	public void processNewOrders() {
+		List<OrderEntity> orders = orderRepository.findByStatus(OrderStatus.NEW);
+		log.info("Found {} new orders to process", orders.size());
+		for (OrderEntity order : orders) {
+			this.process(order);
+		}
+	}
+
+	private void process(OrderEntity order) {
+		try {
+			if (canBeDelivered(order)) {
+				log.info("OrderNumber: {} can be delivered", order.getOrderNumber());
+				orderRepository.updateOrderStatus(order.getOrderNumber(), OrderStatus.DELIVERED);
+				orderEventService.save(OrderEventMapper.buildOrderDeliveredEvent(order));
+
+			} else {
+				log.info("OrderNumber: {} can not be delivered", order.getOrderNumber());
+				orderRepository.updateOrderStatus(order.getOrderNumber(), OrderStatus.CANCELLED);
+				orderEventService.save(
+						OrderEventMapper.buildOrderCancelledEvent(order, "Can't deliver to the location"));
+			}
+		} catch (RuntimeException e) {
+			log.error("Failed to process Order with orderNumber: {}", order.getOrderNumber(), e);
+			orderRepository.updateOrderStatus(order.getOrderNumber(), OrderStatus.ERROR);
+			orderEventService.save(OrderEventMapper.buildOrderErrorEvent(order, e.getMessage()));
+		}
+	}
+
+	private boolean canBeDelivered(OrderEntity order) {
+		return DELIVERY_ALLOWED_COUNTRIES.contains(
+				order.getDeliveryAddress().country().toUpperCase());
 	}
 
 }

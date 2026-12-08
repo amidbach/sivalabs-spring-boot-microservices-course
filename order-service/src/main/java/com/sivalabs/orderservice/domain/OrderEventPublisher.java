@@ -1,7 +1,10 @@
 package com.sivalabs.orderservice.domain;
 
 import com.sivalabs.orderservice.ApplicationProperties;
+import com.sivalabs.orderservice.domain.models.OrderCancelledEvent;
 import com.sivalabs.orderservice.domain.models.OrderCreatedEvent;
+import com.sivalabs.orderservice.domain.models.OrderDeliveredEvent;
+import com.sivalabs.orderservice.domain.models.OrderErrorEvent;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +20,18 @@ class OrderEventPublisher {
 
 	public void publish(OrderCreatedEvent event) {
 		this.send(properties.newOrdersQueue(), event);
+	}
+
+	public void publish(OrderDeliveredEvent event) {
+		this.send(properties.deliveredOrdersQueue(), event);
+	}
+
+	public void publish(OrderCancelledEvent event) {
+		this.send(properties.cancelledOrdersQueue(), event);
+	}
+
+	public void publish(OrderErrorEvent event) {
+		this.send(properties.errorOrdersQueue(), event);
 	}
 
 	private void send(String routingKey, Object payload) {
