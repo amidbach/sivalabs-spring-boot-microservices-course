@@ -2,6 +2,7 @@ package com.sivalabs.orderservice.domain;
 
 import com.sivalabs.orderservice.domain.models.*;
 import java.util.List;
+import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,6 +36,12 @@ public class OrderService {
 
 	public List<OrderSummary> findOrders(String userName) {
 		return orderRepository.findByUserName(userName);
+	}
+
+	public Optional<OrderDTO> findUserOrder(String userName, String orderNumber) {
+		return orderRepository
+				.findByUserNameAndOrderNumber(userName, orderNumber)
+				.map(OrderMapper::convertToDTO);
 	}
 
 	public void processNewOrders() {

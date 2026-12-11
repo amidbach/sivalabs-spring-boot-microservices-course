@@ -1,9 +1,11 @@
 package com.sivalabs.orderservice.web.controllers;
 
+import com.sivalabs.orderservice.domain.OrderNotFoundException;
 import com.sivalabs.orderservice.domain.OrderService;
 import com.sivalabs.orderservice.domain.SecurityService;
 import com.sivalabs.orderservice.domain.models.CreateOrderRequest;
 import com.sivalabs.orderservice.domain.models.CreateOrderResponse;
+import com.sivalabs.orderservice.domain.models.OrderDTO;
 import com.sivalabs.orderservice.domain.models.OrderSummary;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -37,6 +39,15 @@ class OrderController {
 		String userName = securityService.getLoginUserName();
 		log.info("Fetching orders for user: {}", userName);
 		return orderService.findOrders(userName);
+	}
+
+	@GetMapping(value = "/{orderNumber}")
+	OrderDTO getOrder(@PathVariable(value = "orderNumber") String orderNumber) {
+		log.info("Fetching order by id: {}", orderNumber);
+		String userName = securityService.getLoginUserName();
+		return orderService
+				.findUserOrder(userName, orderNumber)
+				.orElseThrow(() -> new OrderNotFoundException(orderNumber));
 	}
 
 }

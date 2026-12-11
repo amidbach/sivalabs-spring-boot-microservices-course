@@ -26,4 +26,6 @@ interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 			""")
 	List<OrderSummary> findByUserName(String userName);
 
+	Optional<OrderEntity> findByUserNameAndOrderNumber(String userName, String orderNumber);
+
 }
