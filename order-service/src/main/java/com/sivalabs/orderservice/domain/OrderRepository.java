@@ -1,9 +1,11 @@
 package com.sivalabs.orderservice.domain;
 
 import com.sivalabs.orderservice.domain.models.OrderStatus;
+import com.sivalabs.orderservice.domain.models.OrderSummary;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 
@@ -17,6 +19,11 @@ interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 		this.save(order);
 	}
 
-	List<OrderEntity> findByUserName(String userName);
+	@Query("""
+			select new com.sivalabs.orderservice.domain.models.OrderSummary(o.orderNumber, o.status)
+			from OrderEntity o
+			where o.userName = :userName
+			""")
+	List<OrderSummary> findByUserName(String userName);
 
 }
