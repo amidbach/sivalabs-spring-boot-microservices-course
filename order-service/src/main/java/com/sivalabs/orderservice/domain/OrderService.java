@@ -1,9 +1,6 @@
 package com.sivalabs.orderservice.domain;
 
-import com.sivalabs.orderservice.domain.models.CreateOrderRequest;
-import com.sivalabs.orderservice.domain.models.CreateOrderResponse;
-import com.sivalabs.orderservice.domain.models.OrderCreatedEvent;
-import com.sivalabs.orderservice.domain.models.OrderStatus;
+import com.sivalabs.orderservice.domain.models.*;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -34,6 +31,13 @@ public class OrderService {
 		OrderCreatedEvent orderCreatedEvent = OrderEventMapper.buildOrderCreatedEvent(savedOrder);
 		orderEventService.save(orderCreatedEvent);
 		return new CreateOrderResponse(savedOrder.getOrderNumber());
+	}
+
+	public List<OrderSummary> findOrders(String userName) {
+		List<OrderEntity> orders = orderRepository.findByUserName(userName);
+		return orders.stream()
+				.map(order -> new OrderSummary(order.getOrderNumber(), order.getStatus()))
+				.toList();
 	}
 
 	public void processNewOrders() {

@@ -4,7 +4,9 @@ import com.sivalabs.orderservice.domain.OrderService;
 import com.sivalabs.orderservice.domain.SecurityService;
 import com.sivalabs.orderservice.domain.models.CreateOrderRequest;
 import com.sivalabs.orderservice.domain.models.CreateOrderResponse;
+import com.sivalabs.orderservice.domain.models.OrderSummary;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +30,13 @@ class OrderController {
 		String userName = securityService.getLoginUserName();
 		log.info("Creating order for user: {}", userName);
 		return orderService.createOrder(userName, request);
+	}
+
+	@GetMapping
+	List<OrderSummary> getOrders() {
+		String userName = securityService.getLoginUserName();
+		log.info("Fetching orders for user: {}", userName);
+		return orderService.findOrders(userName);
 	}
 
 }

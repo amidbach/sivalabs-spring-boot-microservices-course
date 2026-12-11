@@ -17,4 +17,6 @@ interface OrderRepository extends JpaRepository<OrderEntity, Long> {
 		this.save(order);
 	}
 
+	List<OrderEntity> findByUserName(String userName);
+
 }
