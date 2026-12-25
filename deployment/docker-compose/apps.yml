@@ -50,7 +50,7 @@ services:
           memory: 700m
 
   notification-service:
-    image: sivaprasadreddy/bookstore-notification-service
+    image: amidbach/bookstore-notification-service
     container_name: notification-service
     environment:
       - SPRING_PROFILES_ACTIVE=docker
